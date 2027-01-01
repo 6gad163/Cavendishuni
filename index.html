@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cavendish University - Student Portal</title>
+  <style>
+    :root {
+      --primary: #1a237e;
+      --primary-light: #283593;
+      --accent: #c59b27;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --success-bg: #e6f4ea;
+      --success-text: #137333;
+      --error-bg: #fce8e6;
+      --error-text: #c5221f;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #ffffff;
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-top: 0.25rem;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .dashboard-card {
+      max-width: 720px;
+    }
+
+    .card h2 {
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+      font-size: 1.35rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.12);
+    }
+
+    button {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: var(--primary-light);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      width: auto;
+      padding: 0.45rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(26, 35, 126, 0.06);
+    }
+
+    .error-message {
+      display: none;
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      border: 1px solid #f5c2c7;
+    }
+
+    .student-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .student-info h2 {
+      margin-bottom: 0.25rem;
+    }
+
+    .student-meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .status-badge {
+      display: inline-block;
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      border: 1px solid #b7dfbf;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    th {
+      background-color: #f8fafc;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .grade {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .fees-box {
+      background-color: var(--success-bg);
+      border: 1px solid #b7dfbf;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .fees-label {
+      color: var(--success-text);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .fees-amount {
+      color: var(--success-text);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cavendish University</h1>
+    <p>Student Portal</p>
+  </header>
+
+  <main>
+    <!-- Login View -->
+    <section id="loginView" class="card">
+      <h2>Student Login</h2>
+      <p class="subtitle">Enter your student credentials to access your semester results.</p>
+
+      <div id="errorBox" class="error-message">
+        Invalid ID number or password. Please try again.
+      </div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label for="studentId">ID Number</label>
+          <input type="text" id="studentId" name="studentId" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+
+        <button type="submit">Log In</button>
+      </form>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboardView" class="card dashboard-card hidden">
+      <div class="student-header">
+        <div class="student-info">
+          <h2>Tanaka Nhambura</h2>
+          <p class="student-meta">Student ID: 116926 &nbsp;|&nbsp; Level 2,2</p>
+        </div>
+        <button id="logoutBtn" type="button" class="btn-secondary">Log Out</button>
+      </div>
+
+      <div class="status-badge">Clear pass for semester</div>
+
+      <div class="section-title">Modules &amp; Results</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Foundation of Math II</td>
+            <td class="grade">C</td>
+          </tr>
+          <tr>
+            <td>System Analysis</td>
+            <td class="grade">C+</td>
+          </tr>
+          <tr>
+            <td>Programming II</td>
+            <td class="grade">A</td>
+          </tr>
+          <tr>
+            <td>System Development</td>
+            <td class="grade">C</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="fees-box">
+        <span class="fees-label">Fees fully paid</span>
+        <span class="fees-amount">$1540</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; Cavendish University Student Portal
+  </footer>
+
+  <script>
+    const VALID_ID = "116926";
+    const VALID_PASSWORD = "Tanaka";
+
+    const loginForm = document.getElementById("loginForm");
+    const loginView = document.getElementById("loginView");
+    const dashboardView = document.getElementById("dashboardView");
+    const errorBox = document.getElementById("errorBox");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const studentIdInput = document.getElementById("studentId");
+    const passwordInput = document.getElementById("password");
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const enteredId = studentIdInput.value.trim();
+      const enteredPassword = passwordInput.value;
+
+      if (enteredId === VALID_ID && enteredPassword === VALID_PASSWORD) {
+        errorBox.style.display = "none";
+        loginView.classList.add("hidden");
+        dashboardView.classList.remove("hidden");
+      } else {
+        errorBox.style.display = "block";
+      }
+    });
+
+    logoutBtn.addEventListener("click", function () {
+      dashboardView.classList.add("hidden");
+      loginView.classList.remove("hidden");
+      studentIdInput.value = "";
+      passwordInput.value = "";
+      errorBox.style.display = "none";
+    });
+  </script>
+</body>
+</html>
